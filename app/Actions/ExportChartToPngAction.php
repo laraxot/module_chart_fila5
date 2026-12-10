@@ -225,17 +225,17 @@ class ExportChartToPngAction
     }
 
     /**
+     * imagecolorresolve e non imagecolorallocate: restituisce sempre un int (a tavolozza piena il
+     * colore piu' vicino, su truecolor quello esatto) e nessuna versione di thecodingmachine/safe la
+     * copre. imagecolorallocate nativa viene segnalata dalla 3.5.0, Safe\imagecolorallocate manca
+     * nella 3.4.0: i moduli girano con entrambe (Xot story 0192).
+     *
      * @param  int<0, 255>  $red
      * @param  int<0, 255>  $green
      * @param  int<0, 255>  $blue
      */
     private function allocateColor(GdImage $image, int $red, int $green, int $blue): int
     {
-        $color = imagecolorallocate($image, $red, $green, $blue);
-        if ($color === false) {
-            throw new RuntimeException('Failed to allocate color');
-        }
-
-        return $color;
+        return imagecolorresolve($image, $red, $green, $blue);
     }
 }
