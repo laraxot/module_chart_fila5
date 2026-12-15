@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Chart\Actions;
 
-use RuntimeException;
 use GdImage;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 use Spatie\QueueableAction\QueueableAction;
 
 use function Safe\base64_decode;
@@ -27,11 +27,7 @@ class ExportChartToPngAction
     use QueueableAction;
 
     /**
-<<<<<<< HEAD
-    * @return array{path: string, url: string, size: int, filename: string, mime_type: string, quality: int, exported_at: string|null}
-=======
      * @return array{path: string, url: string, size: int, filename: string, mime_type: string, quality: int, exported_at: string|null}
->>>>>>> laraxot/dev
      */
     public function execute(
         string $base64Data,
@@ -39,11 +35,7 @@ class ExportChartToPngAction
         string $disk = 'public',
         int $quality = 95
     ): array {
-<<<<<<< HEAD
-       $filename = $filename ?? 'chart-'.now()->timestamp.'.png';
-=======
         $filename = $filename ?? 'chart-'.now()->timestamp.'.png';
->>>>>>> laraxot/dev
 
         $imageData = base64_decode($base64Data, true);
 
@@ -64,12 +56,7 @@ class ExportChartToPngAction
     }
 
     /**
-<<<<<<< HEAD
-    * @param  array<string, mixed>  $chartData
-=======
      * @param  array<string, mixed>  $chartData
->>>>>>> laraxot/dev
-     *
      * @return array{path: string, url: string, size: int, filename: string, mime_type: string, quality: int, exported_at: string|null}
      */
     public function executeFromChartData(
@@ -78,11 +65,7 @@ class ExportChartToPngAction
         string $disk = 'public',
         int $quality = 95
     ): array {
-<<<<<<< HEAD
-       $imageData = $this->chartDataToImage($chartData);
-=======
         $imageData = $this->chartDataToImage($chartData);
->>>>>>> laraxot/dev
 
         return $this->execute(base64_encode($imageData), $filename, $disk, $quality);
     }
@@ -112,10 +95,6 @@ class ExportChartToPngAction
         $startX = 100;
         $chartHeight = 400;
         $baseY = 500;
-<<<<<<< HEAD
-=======
-
->>>>>>> laraxot/dev
         foreach ($data as $index => $value) {
             $numericValue = is_numeric($value) ? (float) $value : 0.0;
             $x = $startX + ($index * ($barWidth + $spacing));
@@ -140,11 +119,7 @@ class ExportChartToPngAction
     }
 
     /**
-<<<<<<< HEAD
-    * @param  array<string, mixed>  $chartData
-=======
      * @param  array<string, mixed>  $chartData
->>>>>>> laraxot/dev
      */
     private function chartTitle(array $chartData): string
     {
@@ -250,17 +225,17 @@ class ExportChartToPngAction
     }
 
     /**
+     * imagecolorresolve e non imagecolorallocate: restituisce sempre un int (a tavolozza piena il
+     * colore piu' vicino, su truecolor quello esatto) e nessuna versione di thecodingmachine/safe la
+     * copre. imagecolorallocate nativa viene segnalata dalla 3.5.0, Safe\imagecolorallocate manca
+     * nella 3.4.0: i moduli girano con entrambe (Xot story 0192).
+     *
      * @param  int<0, 255>  $red
      * @param  int<0, 255>  $green
      * @param  int<0, 255>  $blue
      */
     private function allocateColor(GdImage $image, int $red, int $green, int $blue): int
     {
-        $color = imagecolorallocate($image, $red, $green, $blue);
-        if ($color === false) {
-            throw new RuntimeException('Failed to allocate color');
-        }
-
-        return $color;
+        return imagecolorresolve($image, $red, $green, $blue);
     }
 }

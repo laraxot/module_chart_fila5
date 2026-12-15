@@ -15,7 +15,7 @@ class ChartColumn extends XotBaseColumn
 
     public ?string $filter = null;
 
-    /** @var array<string, mixed> */
+    /** @var array{datasets: array<int, array<string, mixed>>, labels: array<int, string>} */
     public array $chartData = [
         'datasets' => [
             [
@@ -28,10 +28,18 @@ class ChartColumn extends XotBaseColumn
 
     public string $chartType = 'bar';
 
-    /** @var array<string, mixed> */
+    /**
+     * @var array{
+     *     plugins?: array<string, array<string, bool|string|array<string, int>|array{}>>,
+     *     responsive?: bool,
+     *     maintainAspectRatio?: bool,
+     *     indexAxis?: string,
+     *     scales?: array{x: array{stacked: bool}, y: array{stacked: bool}}
+     * }
+     */
     public array $chartOptions = [];
 
-    /** @var array<string, mixed>|null */
+    /** @var array{datasets: array<int, array<string, mixed>>, labels: array<int, string>}|null */
     protected ?array $cachedData = null;
 
     protected string $view = 'chart::tables.columns.chart-column';
@@ -45,18 +53,22 @@ class ChartColumn extends XotBaseColumn
         return $this;
     }
 
-    /** @return array<string, mixed> */
+    /** @return array{datasets: array<int, array<string, mixed>>, labels: array<int, string>} */
     public function getCachedData(): array
     {
         return $this->cachedData ??= $this->getData();
     }
 
-<<<<<<< HEAD
-   /** @return array<string, mixed>|null */
-=======
-    /** @return array<string, mixed>|null */
->>>>>>> laraxot/dev
-    public function getOptions(): ?array
+    /**
+     * @return array{
+     *     plugins?: array<string, array<string, bool|string|array<string, int>|array{}>>,
+     *     responsive?: bool,
+     *     maintainAspectRatio?: bool,
+     *     indexAxis?: string,
+     *     scales?: array{x: array{stacked: bool}, y: array{stacked: bool}}
+     * }
+     */
+    public function getOptions(): array
     {
         return $this->chartOptions;
     }
@@ -71,11 +83,7 @@ class ChartColumn extends XotBaseColumn
         return md5(json_encode($this->getCachedData()));
     }
 
-<<<<<<< HEAD
-   /** @return array<string, mixed> */
-=======
-    /** @return array<string, mixed> */
->>>>>>> laraxot/dev
+    /** @return array{datasets: array<int, array<string, mixed>>, labels: array<int, string>} */
     protected function getData(): array
     {
         return $this->chartData;

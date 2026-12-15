@@ -17,11 +17,7 @@ use function Safe\json_encode;
 class ChartData extends Data
 {
     public function __construct(
-<<<<<<< HEAD
-       public string $type = 'bar',
-=======
         public string $type = 'bar',
->>>>>>> laraxot/dev
         public float $max = 100.0,
         public float $min = 0.0,
         public ?int $width = 800,
@@ -48,25 +44,20 @@ class ChartData extends Data
         public int $plot_value_pos = 0,
         public ?string $answer_value_no_txt = null,
         public ?string $answer_value_txt = null,
-        /** @var array<string, mixed>|null */
+        /** @var array<int|string, string>|null */
         public ?array $legend = null,
         /** @var array<int, string>|null */
         public ?array $sublabels = null,
         public ?float $avg = null,
-        /** @var array<int|string, mixed>|null */
+        /** @var array<int|string, int|float|string>|null */
         public ?array $totali = null,
         public ?string $group_by = null,
         public ?string $sort_by = null,
         /** @var array<string, mixed>|null */
         public ?array $options = null,
-    ) {
-    }
+    ) {}
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @return array<int, string>
      */
     public function getColors(): array
@@ -106,11 +97,7 @@ class ChartData extends Data
             'pie1', 'pieAvg' => 'doughnut',
             'lineSubQuestion' => 'line',
             'bar2', 'bar1', 'bar3', 'horizbar1', 'horizontalBar' => 'bar',
-<<<<<<< HEAD
-           default => $this->type,
-=======
             default => $this->type,
->>>>>>> laraxot/dev
         };
     }
 

@@ -11,7 +11,7 @@ class Doughnut01Chart extends XotBaseChartWidget
     protected ?string $heading = 'Blog Posts';
 
     /**
-     * @return array<string, mixed>
+     * @return array{datasets: array<int, array<string, mixed>>, labels: array<int, string>}
      */
     protected function getData(): array
     {
@@ -34,7 +34,19 @@ class Doughnut01Chart extends XotBaseChartWidget
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array{
+     *     plugins: array{
+     *         legend: array{display: bool},
+     *         doughnutLabel: array{label: string},
+     *         datalabels: array{
+     *             display: bool,
+     *             backgroundColor: string,
+     *             borderRadius: int,
+     *             anchor: string,
+     *             font: array{color: string, weight: string}
+     *         }
+     *     }
+     * }
      */
     protected function getOptions(): array
     {

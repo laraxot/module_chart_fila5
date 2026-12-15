@@ -23,14 +23,14 @@ final class LineSubQuestionAction
 {
     use QueueableAction;
 
-    private const COLOR_PALETTE = [
+    private const array COLOR_PALETTE = [
         '#55bbdd',
         '#aaaaaa',
         '#d60021',
         '#0baa90',
     ];
 
-    private const MARKERS = [
+    private const array MARKERS = [
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
     ];
 
@@ -87,12 +87,15 @@ final class LineSubQuestionAction
      */
     private function extractLabels(Collection $answers): array
     {
-        return $answers
-            ->pluck('label')
-            ->filter(static fn ($label): bool => is_scalar($label))
-            ->map(static fn ($label): string => (string) $label)
-            ->values()
-            ->all();
+        $labels = [];
+        foreach ($answers as $answer) {
+            $label = $answer->label;
+            if (is_scalar($label)) {
+                $labels[] = (string) $label;
+            }
+        }
+
+        return $labels;
     }
 
     /**
@@ -108,7 +111,7 @@ final class LineSubQuestionAction
         }
 
         return array_map(
-            static fn ($legend): string => (string) $legend,
+            static fn (int|string $legend): string => (string) $legend,
             array_keys($first->value)
         );
     }
@@ -129,11 +132,7 @@ final class LineSubQuestionAction
         );
     }
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @param  array<int, array<string, int|float|string|null>|null>  $rawData
      * @return array<int, float>
      */
@@ -141,11 +140,7 @@ final class LineSubQuestionAction
     {
         $series = [];
         foreach ($rawData as $row) {
-<<<<<<< HEAD
-           $series[] = $this->extractNumericValue(is_array($row) ? $row : null, $legend);
-=======
             $series[] = $this->extractNumericValue(is_array($row) ? $row : null, $legend);
->>>>>>> laraxot/dev
         }
 
         return $series;
@@ -162,14 +157,11 @@ final class LineSubQuestionAction
                 return (float) $value;
             }
         }
+
         return 0.0;
     }
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @param  array<int, string>  $labels
      */
     private function configureAxes(Graph $graph, array $labels, int $angle): void
@@ -181,11 +173,7 @@ final class LineSubQuestionAction
 
     private function configureYAxis(Graph $graph): void
     {
-<<<<<<< HEAD
-       $yAxis = $graph->yaxis;
-=======
         $yAxis = $graph->yaxis;
->>>>>>> laraxot/dev
         if ($yAxis instanceof Axis) {
             $yAxis->HideZeroLabel();
             $yAxis->HideLine(false);
@@ -193,11 +181,7 @@ final class LineSubQuestionAction
         }
     }
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @param  array<int, string>  $labels
      */
     private function configureXAxis(Graph $graph, array $labels, int $angle): void
@@ -211,21 +195,13 @@ final class LineSubQuestionAction
 
     private function configureYGrid(Graph $graph): void
     {
-<<<<<<< HEAD
-       $yGrid = $graph->ygrid;
-=======
         $yGrid = $graph->ygrid;
->>>>>>> laraxot/dev
         if (is_object($yGrid) && method_exists($yGrid, 'SetFill')) {
             $yGrid->SetFill(false);
         }
     }
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @param  array<int, array<int, float>>  $dataSets
      * @param  array<int, string>  $legends
      */
@@ -246,11 +222,7 @@ final class LineSubQuestionAction
 
     private function configureMarker(LinePlot $linePlot, int $index, string $color): void
     {
-<<<<<<< HEAD
-       $mark = $linePlot->mark;
-=======
         $mark = $linePlot->mark;
->>>>>>> laraxot/dev
         if (! is_object($mark)) {
             return;
         }
@@ -267,11 +239,7 @@ final class LineSubQuestionAction
 
     private function configureLegend(Graph $graph): void
     {
-<<<<<<< HEAD
-       $legend = $graph->legend;
-=======
         $legend = $graph->legend;
->>>>>>> laraxot/dev
         if ($legend instanceof Legend) {
             $legend->SetFrameWeight(1);
             $legend->SetColor('#4E4E4E', '#00A78A');
@@ -281,20 +249,12 @@ final class LineSubQuestionAction
 
     private function configureTitles(Graph $graph, ChartData $chart): void
     {
-<<<<<<< HEAD
-       $title = $graph->title;
-=======
         $title = $graph->title;
->>>>>>> laraxot/dev
         if ($title instanceof Text) {
             $this->applyTextSettings($title, $chart->title, $chart->font_family, $chart->font_style);
         }
 
-<<<<<<< HEAD
-       $subtitle = $graph->subtitle;
-=======
         $subtitle = $graph->subtitle;
->>>>>>> laraxot/dev
         if ($subtitle instanceof Text) {
             $this->applyTextSettings($subtitle, $chart->subtitle, $chart->font_family, $chart->font_style);
         }
@@ -302,11 +262,7 @@ final class LineSubQuestionAction
 
     private function clearFooter(Graph $graph): void
     {
-<<<<<<< HEAD
-       $footer = $graph->footer;
-=======
         $footer = $graph->footer;
->>>>>>> laraxot/dev
         if (is_object($footer) && isset($footer->center)) {
             $center = $footer->center;
             if ($center instanceof Text) {

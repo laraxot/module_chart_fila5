@@ -42,11 +42,7 @@ class SaveChartWidgetAsSvgAction
      * @param  int  $width  Larghezza immagine in pixel
      * @param  int  $height  Altezza immagine in pixel
      * @param  string  $disk  Disco storage Laravel
-<<<<<<< HEAD
-    * @return array{path: string, url: string, content: string, size: int, width: int, height: int, format: 'svg', filename: string, note: string}
-=======
      * @return array{path: string, url: string, content: string, size: int, width: int, height: int, format: 'svg', filename: string, note: string}
->>>>>>> laraxot/dev
      */
     public function execute(
         ChartWidget $widget,
@@ -62,7 +58,6 @@ class SaveChartWidgetAsSvgAction
         // 2. Prima genera PNG (necessario per embedding in SVG)
         $pngResult = app(SaveChartWidgetAsPngAction::class)->execute(
             widget: $widget,
-            filename: 'temp-chart-'.uniqid().'.png',
             width: $width,
             height: $height,
             disk: 'local' // Temporary storage

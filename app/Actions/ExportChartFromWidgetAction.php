@@ -27,11 +27,7 @@ class ExportChartFromWidgetAction
      * @param  string  $chartId  ID del canvas del grafico
      * @param  string|null  $filenameBase  Nome base per i file (opzionale)
      * @param  string  $disk  Disco storage Laravel
-<<<<<<< HEAD
-    * @return array{
-=======
      * @return array{
->>>>>>> laraxot/dev
      *     svg: array{path: string, url: string, size: int, filename: string, mime_type: string, exported_at: string|null},
      *     png: array{path: string, url: string, size: int, filename: string, mime_type: string, quality: int, exported_at: string|null},
      *     widget_class: class-string,
@@ -49,7 +45,7 @@ class ExportChartFromWidgetAction
         $filenameBase = $filenameBase ?? 'chart-'.class_basename($widgetClass).'-'.uniqid();
 
         // Simula export (in realtà dovrebbe essere fatto via Livewire/JavaScript)
-        $base64Data = $this->simulateChartExport($widget, $chartId);
+        $base64Data = $this->simulateChartExport();
 
         // Esporta in SVG
         $svgResult = app(ExportChartToSvgAction::class)->execute(
@@ -82,11 +78,7 @@ class ExportChartFromWidgetAction
      * @param  string  $chartId  ID del canvas del grafico
      * @param  string|null  $filename  Nome file (opzionale)
      * @param  string  $disk  Disco storage
-<<<<<<< HEAD
-    * @return array{path: string, url: string, size: int, filename: string, mime_type: string, exported_at: string|null}
-=======
      * @return array{path: string, url: string, size: int, filename: string, mime_type: string, exported_at: string|null}
->>>>>>> laraxot/dev
      */
     public function executeSvg(
         ChartWidget $widget,
@@ -94,7 +86,7 @@ class ExportChartFromWidgetAction
         ?string $filename = null,
         string $disk = 'public',
     ): array {
-        $base64Data = $this->simulateChartExport($widget, $chartId);
+        $base64Data = $this->simulateChartExport();
 
         return app(ExportChartToSvgAction::class)->execute(
             base64Data: $base64Data,
@@ -111,11 +103,7 @@ class ExportChartFromWidgetAction
      * @param  string|null  $filename  Nome file (opzionale)
      * @param  string  $disk  Disco storage
      * @param  int  $quality  Qualità PNG (0-100)
-<<<<<<< HEAD
-    * @return array{path: string, url: string, size: int, filename: string, mime_type: string, quality: int, exported_at: string|null}
-=======
      * @return array{path: string, url: string, size: int, filename: string, mime_type: string, quality: int, exported_at: string|null}
->>>>>>> laraxot/dev
      */
     public function executePng(
         ChartWidget $widget,
@@ -124,7 +112,7 @@ class ExportChartFromWidgetAction
         string $disk = 'public',
         int $quality = 95,
     ): array {
-        $base64Data = $this->simulateChartExport($widget, $chartId);
+        $base64Data = $this->simulateChartExport();
 
         return app(ExportChartToPngAction::class)->execute(
             base64Data: $base64Data,
@@ -141,11 +129,7 @@ class ExportChartFromWidgetAction
      * @param  string  $chartId  ID del canvas del grafico
      * @param  string|null  $filename  Nome file (opzionale)
      * @param  string  $disk  Disco storage
-<<<<<<< HEAD
-    * @return array{path: string, url: string, size: int, filename: string, mime_type: string, quality: int, exported_at: string|null}
-=======
      * @return array{path: string, url: string, size: int, filename: string, mime_type: string, quality: int, exported_at: string|null}
->>>>>>> laraxot/dev
      */
     public function executePngForPdf(
         ChartWidget $widget,
@@ -164,7 +148,7 @@ class ExportChartFromWidgetAction
      *
      * @return string Base64 placeholder
      */
-    private function simulateChartExport(object $widget, string $chartId): string
+    private function simulateChartExport(): string
     {
         // Placeholder per implementazione reale
         // In produzione, questo dovrebbe essere fatto client-side con:

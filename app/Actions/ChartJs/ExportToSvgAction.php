@@ -39,19 +39,21 @@ final class ExportToSvgAction
      */
     private function resolveExportOptions(array $chartData, array $options): array
     {
-        /** @var float|int|string|null $widthInput */
         $widthInput = $options['width'] ?? $chartData['width'] ?? 800;
-        $width = $this->sanitizeDimension($widthInput);
+        $width = $this->sanitizeDimension(
+            is_int($widthInput) || is_float($widthInput) || is_string($widthInput)
+                ? $widthInput
+                : 800
+        );
 
-        /** @var float|int|string|null $heightInput */
         $heightInput = $options['height'] ?? $chartData['height'] ?? 600;
-        $height = $this->sanitizeDimension($heightInput);
+        $height = $this->sanitizeDimension(
+            is_int($heightInput) || is_float($heightInput) || is_string($heightInput)
+                ? $heightInput
+                : 600
+        );
 
-<<<<<<< HEAD
-       $filename = SafeStringCastAction::cast($options['filename'] ?? ('chart_'.\time().'.svg'));
-=======
         $filename = SafeStringCastAction::cast($options['filename'] ?? ('chart_'.\time().'.svg'));
->>>>>>> laraxot/dev
         $title = SafeStringCastAction::cast($options['title'] ?? $chartData['title'] ?? 'Chart');
         $includeStyles = isset($options['includeStyles']) ? (bool) $options['includeStyles'] : true;
 
@@ -64,11 +66,7 @@ final class ExportToSvgAction
         ];
     }
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @param  array<string, mixed>  $chartData
      * @return array{
      *     type: string,
@@ -94,29 +92,31 @@ final class ExportToSvgAction
                     continue;
                 }
 
-                $numericData = $this->normalizeNumericSeries($dataset['data'] ?? []);
+                $rawData = $dataset['data'] ?? [];
+                $numericData = is_array($rawData) ? $this->normalizeNumericSeries($rawData) : [];
                 if ($numericData === []) {
                     continue;
                 }
 
+                $rawBackground = $dataset['backgroundColor'] ?? null;
+                if (! is_array($rawBackground) && ! is_string($rawBackground)) {
+                    $rawBackground = null;
+                }
+                $rawBorder = $dataset['borderColor'] ?? null;
+                if (! is_array($rawBorder) && ! is_string($rawBorder)) {
+                    $rawBorder = null;
+                }
+
                 $datasets[] = [
-<<<<<<< HEAD
-                   'label' => isset($dataset['label']) ? SafeStringCastAction::cast($dataset['label']) : null,
-=======
                     'label' => isset($dataset['label']) ? SafeStringCastAction::cast($dataset['label']) : null,
->>>>>>> laraxot/dev
                     'data' => $numericData,
-                    'backgroundColor' => $this->normalizeColorPalette($dataset['backgroundColor'] ?? null, \count($numericData)),
-                    'borderColor' => $this->normalizeColorPalette($dataset['borderColor'] ?? null, \count($numericData)),
+                    'backgroundColor' => $this->normalizeColorPalette($rawBackground, \count($numericData)),
+                    'borderColor' => $this->normalizeColorPalette($rawBorder, \count($numericData)),
                 ];
             }
         }
 
-<<<<<<< HEAD
-       $labels = $this->normalizeLabels(is_array($rawLabels) ? $rawLabels : [], $datasets);
-=======
         $labels = $this->normalizeLabels(is_array($rawLabels) ? $rawLabels : [], $datasets);
->>>>>>> laraxot/dev
 
         return [
             'type' => $type,
@@ -126,14 +126,11 @@ final class ExportToSvgAction
     }
 
     /**
+     * @param  array<array-key, mixed>  $rawValues
      * @return list<float>
      */
-    private function normalizeNumericSeries(mixed $rawValues): array
+    private function normalizeNumericSeries(array $rawValues): array
     {
-        if (! \is_array($rawValues)) {
-            return [];
-        }
-
         $series = [];
         foreach ($rawValues as $value) {
             if (is_numeric($value)) {
@@ -145,9 +142,10 @@ final class ExportToSvgAction
     }
 
     /**
+     * @param  array<array-key, mixed>|string|null  $rawColors
      * @return list<string>
      */
-    private function normalizeColorPalette(mixed $rawColors, int $length): array
+    private function normalizeColorPalette(array|string|null $rawColors, int $length): array
     {
         if (\is_string($rawColors)) {
             $rawColors = [$rawColors];
@@ -179,12 +177,8 @@ final class ExportToSvgAction
     }
 
     /**
-     * @param  array<int|string, mixed>  $rawLabels
-<<<<<<< HEAD
-    * @param  list<array{label: string|null, data: list<float>, backgroundColor: list<string>, borderColor: list<string>}>  $datasets
-=======
+     * @param  array<array-key, mixed>  $rawLabels
      * @param  list<array{label: string|null, data: list<float>, backgroundColor: list<string>, borderColor: list<string>}>  $datasets
->>>>>>> laraxot/dev
      * @return list<string>
      */
     private function normalizeLabels(array $rawLabels, array $datasets): array
@@ -215,11 +209,7 @@ final class ExportToSvgAction
     }
 
     /**
-<<<<<<< HEAD
-    * @param  list<array{label: string|null, data: list<float>, backgroundColor: list<string>, borderColor: list<string>}>  $datasets
-=======
      * @param  list<array{label: string|null, data: list<float>, backgroundColor: list<string>, borderColor: list<string>}>  $datasets
->>>>>>> laraxot/dev
      */
     private function maxDataPoints(array $datasets): int
     {
@@ -231,11 +221,7 @@ final class ExportToSvgAction
         return $max;
     }
 
-<<<<<<< HEAD
-   /**
-=======
     /**
->>>>>>> laraxot/dev
      * @param  array{
      *     type: string,
      *     datasets: list<array{label: string|null, data: list<float>, backgroundColor: list<string>, borderColor: list<string>}>,
@@ -264,9 +250,9 @@ final class ExportToSvgAction
         }
 
         $svgParts[] = match ($chartPayload['type']) {
-            'bar' => $this->generateBarChartSvg($chartPayload['datasets'], $chartPayload['labels'], $width, $height),
-            'line' => $this->generateLineChartSvg($chartPayload['datasets'], $chartPayload['labels'], $width, $height),
-            'doughnut', 'pie' => $this->generatePieChartSvg($chartPayload['datasets'], $chartPayload['labels'], $width, $height),
+            'bar' => $this->generateBarChartSvg(),
+            'line' => $this->generateLineChartSvg(),
+            'doughnut', 'pie' => $this->generatePieChartSvg(),
             default => $this->generateGenericChartSvg($width, $height),
         };
 
@@ -275,41 +261,17 @@ final class ExportToSvgAction
         return implode('', $svgParts);
     }
 
-<<<<<<< HEAD
-   /**
-=======
-    /**
->>>>>>> laraxot/dev
-     * @param  list<array<string, mixed>>  $datasets
-     * @param  list<string>  $labels
-     */
-    private function generateBarChartSvg(array $datasets, array $labels, int $width, int $height): string
+    private function generateBarChartSvg(): string
     {
         return '';
     }
 
-<<<<<<< HEAD
-   /**
-=======
-    /**
->>>>>>> laraxot/dev
-     * @param  list<array<string, mixed>>  $datasets
-     * @param  list<string>  $labels
-     */
-    private function generateLineChartSvg(array $datasets, array $labels, int $width, int $height): string
+    private function generateLineChartSvg(): string
     {
         return '';
     }
 
-<<<<<<< HEAD
-   /**
-=======
-    /**
->>>>>>> laraxot/dev
-     * @param  list<array<string, mixed>>  $datasets
-     * @param  list<string>  $labels
-     */
-    private function generatePieChartSvg(array $datasets, array $labels, int $width, int $height): string
+    private function generatePieChartSvg(): string
     {
         return '';
     }
