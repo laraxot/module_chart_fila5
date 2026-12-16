@@ -14,7 +14,7 @@ return [
         'font_style' => ['label' => 'Stile font', 'placeholder' => 'Seleziona stile', 'helper_text' => 'font_style', 'description' => 'font_style'],
         'font_size' => ['label' => 'Dimensione font', 'placeholder' => 'Es: 12', 'helper_text' => 'font_size', 'description' => 'font_size'],
         'show_box' => ['label' => 'Mostra box', 'placeholder' => 'show_box', 'helper_text' => 'show_box', 'description' => 'show_box'],
-        'list_color' => ['label' => 'Colore lista', 'placeholder' => 'list_color', 'helper_text' => 'list_color', 'description' => 'list_color'],
+        'list_color' => ['label' => 'Colori del grafico', 'placeholder' => '#d60021, #2563eb', 'helper_text' => 'Uno o piu colori separati da virgole, esadecimali o nomi CSS (es. darkgreen,darkgray). Vuoto: colori di difetto.', 'description' => 'Lista di colori del grafico, separati da virgole'],
         'transparency' => ['label' => 'Trasparenza', 'placeholder' => 'transparency', 'helper_text' => 'transparency', 'description' => 'transparency'],
     ],
     'options' => [
@@ -22,6 +22,12 @@ return [
         'group_by' => ['date:o-W' => 'Settimanale', 'date:Y-M' => 'Mensile', 'date:Y-M-d' => 'Giornaliero', 'field:Q41' => 'Campo Q41'],
         'font_family' => [10 => 'Courier', 'Verdana', 'Times New Roman', 14 => 'Comic Sans', 'Arial', 'Georgia', 'Trebuchet MS'],
         'font_style' => [9001 => 'Normale', 'Grassetto', 'Corsivo', 'Grassetto Corsivo'],
+    ],
+    'validation' => [
+        'list_color' => [
+            'format' => 'Nei colori del grafico sono ammessi solo colori esadecimali (#rgb, #rrggbb o #rrggbbaa) o nomi di colore CSS, separati da virgole: non valido «:entries».',
+            'too_long' => 'La lista dei colori del grafico e troppo lunga: al massimo :max caratteri.',
+        ],
     ],
     'navigation' => ['label' => 'Grafici', 'group' => 'Analisi', 'icon' => 'heroicon-o-chart-bar', 'sort' => 20],
 ];

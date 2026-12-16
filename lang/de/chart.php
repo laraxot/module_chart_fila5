@@ -35,13 +35,21 @@ return [
             'label' => 'show_box',
         ],
         'list_color' => [
-            'label' => 'list_color',
+            'label' => 'Diagrammfarben',
+            'placeholder' => '#d60021, #2563eb',
+            'helper_text' => 'Eine oder mehrere Farben, durch Kommas getrennt, hexadezimal oder CSS-Farbnamen (z. B. darkgreen,darkgray). Leer: Standardfarben.',
         ],
         'trasparency' => [
             'label' => 'trasparency',
         ],
         'transparency' => [
             'label' => 'transparency',
+        ],
+    ],
+    'validation' => [
+        'list_color' => [
+            'format' => 'Diagrammfarben muessen hexadezimale Farben (#rgb, #rrggbb oder #rrggbbaa) oder CSS-Farbnamen sein, durch Kommas getrennt: ungueltig ":entries".',
+            'too_long' => 'Die Liste der Diagrammfarben ist zu lang: hoechstens :max Zeichen.',
         ],
     ],
     'navigation' => [

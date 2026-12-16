@@ -113,13 +113,21 @@ return [
             'label' => 'Show Box',
         ],
         'list_color' => [
-            'label' => 'List Color',
+            'label' => 'Chart colours',
+            'placeholder' => '#d60021, #2563eb',
+            'helper_text' => 'One or more colours separated by commas, hexadecimal or CSS colour names (e.g. darkgreen,darkgray). Empty: default colours.',
         ],
         'trasparency' => [
             'label' => 'Trasparency',
         ],
         'transparency' => [
             'label' => 'Transparency',
+        ],
+    ],
+    'validation' => [
+        'list_color' => [
+            'format' => 'Chart colours must be hexadecimal colours (#rgb, #rrggbb or #rrggbbaa) or CSS colour names, separated by commas: invalid ":entries".',
+            'too_long' => 'The chart colour list is too long: at most :max characters.',
         ],
     ],
     'navigation' => [

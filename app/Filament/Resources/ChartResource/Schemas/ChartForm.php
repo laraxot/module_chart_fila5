@@ -9,6 +9,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Component as SchemaComponent;
 use Modules\Chart\Actions\Chart\GetTypeOptions;
+use Modules\Chart\Rules\ChartColorList;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 
 class ChartForm extends XotBaseResourceForm
@@ -45,7 +46,11 @@ class ChartForm extends XotBaseResourceForm
                 ]),
             'color' => TextInput::make('color'),
             'bg_color' => TextInput::make('bg_color'),
-            'list_color' => TextInput::make('list_color'),
+            // Lista di colori separati da virgole, non un colore singolo (module_quaeris_fila5#35).
+            'list_color' => TextInput::make('list_color')
+                ->placeholder('#d60021, #2563eb')
+                ->maxLength(ChartColorList::MAX_LENGTH)
+                ->rules([new ChartColorList]),
             'transparency' => TextInput::make('transparency'),
         ];
     }
