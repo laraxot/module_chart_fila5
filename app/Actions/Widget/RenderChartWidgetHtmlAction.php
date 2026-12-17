@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Chart\Actions\Widget;
 
 use Filament\Widgets\ChartWidget;
+use Modules\Chart\Support\ChartLabelStyle;
 use ReflectionClass;
 use ReflectionException;
 use RuntimeException;
@@ -96,6 +97,7 @@ class RenderChartWidgetHtmlAction
     ): string {
         $title = $heading ?? 'Chart Widget';
         $chartJsVersion = self::CHARTJS_VERSION;
+        $labelTextColor = ChartLabelStyle::TEXT_COLOR;
         $datalabelsVersion = self::DATALABELS_VERSION;
 
         return <<<HTML
@@ -129,7 +131,7 @@ class RenderChartWidgetHtmlAction
         .chart-heading {
             font-size: 24px;
             font-weight: 600;
-            color: #1e293b;
+            color: {$labelTextColor};
             margin-bottom: 20px;
             text-align: center;
         }
