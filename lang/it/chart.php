@@ -19,7 +19,7 @@ return [
     ],
     'options' => [
         'type' => ['pie1' => 'Torta', 'pieAvg' => 'Torta con Media', 'horizbar1' => 'Barre Orizzontali', 'horizbar2' => 'Barre Orizzontali Accumulata', 'bar2' => 'Barre Verticali', 'bar3' => 'Barre Verticali Accumulata', 'line1' => 'Linea', 'lineSubQuestion' => 'Linea (Subquestion)'],
-        'group_by' => ['date:o-W' => 'Settimanale', 'date:Y-M' => 'Mensile', 'date:Y-M-d' => 'Giornaliero', 'field:Q41' => 'Campo Q41'],
+        'group_by' => ['date:o-W' => 'Settimanale', 'date:Y-M' => 'Mensile', 'date:Y-M-d' => 'Giornaliero', '_value' => 'Valore'],
         'font_family' => [10 => 'Courier', 'Verdana', 'Times New Roman', 14 => 'Comic Sans', 'Arial', 'Georgia', 'Trebuchet MS'],
         'font_style' => [9001 => 'Normale', 'Grassetto', 'Corsivo', 'Grassetto Corsivo'],
     ],

@@ -17,6 +17,9 @@ class MixedChartFactory extends Factory
      */
     protected $model = MixedChart::class;
 
+    /** @var list<string> nomi chiusi di test, mai una persona generata (#172) */
+    private const array NAMES = ['Grafico Test Uno', 'Grafico Test Due'];
+
     /**
      * @return array{id: int, name: string}
      */
@@ -24,7 +27,7 @@ class MixedChartFactory extends Factory
     {
         return [
             'id' => $this->faker->randomNumber(5),
-            'name' => $this->faker->name(),
+            'name' => self::NAMES[array_rand(self::NAMES)],
         ];
     }
 }
