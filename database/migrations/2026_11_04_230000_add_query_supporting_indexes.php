@@ -14,7 +14,7 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  * Tipi verificati: `post_type` varchar, `post_id` int, entrambi confrontati con lo stesso tipo
  * (nome di morph map e id intero), quindi l'indice viene usato.
  *
- * @see ../../../Quaeris/docs/stories/quaeris-query-lente-e-indici.story.md
+ * @see ../../../Quaeris/docs/stories/4657-quaeris-query-lente-e-indici.story.md
  */
 return new class extends XotBaseMigration
 {
