@@ -147,7 +147,7 @@ I file originali sono stati salvati in:
 - `docs/moduli/creazione.md`
 - `docs/moduli/comandi/README.md`
 - `docs/moduli/user.md`
-- `docs/scripts_location_convention.md`
+- `docs/scripts-location-convention.md`
 - `docs/filament-widget-best-practices.md`
 - `docs/regole/naming-convention-docs.md`
 - `docs/pest-conversion-completed.md`
@@ -237,10 +237,10 @@ I file originali sono stati salvati in:
 - `laravel/Modules/Tenant/docs/testing.md`
 - `laravel/Modules/Tenant/docs/module_tenant.md`
 - `laravel/Modules/Tenant/README.md`
-- `laravel/Modules/Geo/docs/sushi_models_dependency_cycle_fix.md`
+- `laravel/Modules/Geo/docs/sushi-models-dependency-cycle-fix.md`
 - `laravel/Modules/Geo/docs/sushi-models-dependency-cycle-fix.md`
 - `laravel/Modules/Geo/docs/phpstan_return_type_errors.md`
-- `laravel/Modules/Geo/docs/migration_guide.md`
+- `laravel/Modules/Geo/docs/migration-guide.md`
 - `laravel/Modules/Geo/docs/phpstan/phpstan-fixes-gennaio.md`
 - `laravel/Modules/Geo/docs/README.md`
 - `laravel/Modules/Geo/docs/model-casting-fix.md`
@@ -406,7 +406,7 @@ I file originali sono stati salvati in:
 - `laravel/Modules/Notify/docs/structure_standards.md`
 - `laravel/Modules/Notify/docs/templates/README.md`
 - `laravel/Modules/Notify/docs/tailwind_implementation.md`
-- `laravel/Modules/Notify/docs/naming_conventions.md`
+- `laravel/Modules/Notify/docs/naming-conventions.md`
 - `laravel/Modules/Notify/docs/whatsapp_channel.md`
 - `laravel/Modules/Notify/docs/database-mail.md`
 - `laravel/Modules/Notify/docs/database_mail_system_tests.md`

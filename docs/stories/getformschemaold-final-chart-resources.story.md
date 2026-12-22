@@ -10,7 +10,7 @@ tags: [filament, form, xot, final, phpstan, fatal]
 related:
   - ../../../Xot/docs/stories/dcp-184-getformschemaold-final-migrazione-e-consumatori-diretti.story.md
   - ../../../Xot/docs/stories/dcp-221-residui-di-dcp-184-getformschema-vuoto-e-consumatori-geo.story.md
-  - ../../../Quaeris/docs/stories/getformschemaold-final-quaeris-resources.story.md
+  - ../../../Quaeris/docs/stories/4542-getformschemaold-final-quaeris-resources.story.md
 ---
 
 # [STORY] getFormSchemaOld() final: ChartResource e MixedChartResource
