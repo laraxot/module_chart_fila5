@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 return [
     'fields' => [
-        'id' => ['label' => 'id'],
+        'id' => ['label' => 'ID'],
         'title' => ['label' => 'title'],
-        'type' => ['label' => 'type'],
+        'type' => ['label' => 'Tipo'],
         'created_at' => ['label' => 'created_at'],
-        'group_by' => ['label' => 'group_by'],
-        'sort_by' => ['label' => 'sort_by'],
-        'width' => ['label' => 'width'],
-        'height' => ['label' => 'height'],
-        'font_family' => ['label' => 'font_family'],
-        'font_style' => ['label' => 'font_style'],
-        'font_size' => ['label' => 'font_size'],
+        'group_by' => ['label' => 'Raggruppa per'],
+        'sort_by' => ['label' => 'Ordina per'],
+        'width' => ['label' => 'Larghezza'],
+        'height' => ['label' => 'Altezza'],
+        'font_family' => ['label' => 'Famiglia font'],
+        'font_style' => ['label' => 'Stile font'],
+        'font_size' => ['label' => 'Dimensione font'],
     ],
     'actions' => [
         'create' => ['label' => 'create', 'icon' => 'create', 'tooltip' => 'create'],
