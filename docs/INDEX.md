@@ -7,7 +7,7 @@ updated: 2026-10-20
 
 > Indice canonico. Indici storici alternativi: `00-index.md`, `README.md`, `wiki/index.md`, `roadmap/indice.md`, `modules/modules-index.md`, `tasks/tasks-index.md`. Nessun file storico cancellato.
 
-> Convenzione: [Docs Organization — Modules & Themes](../../Xot/docs/conventions/docs-organization.md)
+> Convenzione: [Docs Organization — Modules & Themes](../../Xot/docs/wiki/reference/raccolta-funzionalita.md#docs-organization-ee373e298c)
 
 # Chart — Indice docs
 

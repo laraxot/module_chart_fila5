@@ -629,7 +629,7 @@ public function generateDashboard()
 ``` 
 
 ## Collegamenti tra versioni di api.md
-* [api.md](../../../Gdpr/docs/api.md)
+* [api.md](../../../Gdpr/docs/wiki/reference/raccolta-funzionalita.md#api-923f2a1adb)
 * [api.md](../../../Dental/docs/api.md)
 * [api.md](../../../Patient/docs/api.md)
 

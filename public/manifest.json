@@ -1,21 +1,21 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-5_G3HU4v.css",
-    "src": "resources/css/app.css",
-    "isEntry": true,
+    "file": "assets/app-pN6ejXiV.css",
     "name": "app",
     "names": [
       "app.css"
-    ]
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-l0sNRNKZ.js",
+    "file": "assets/app-BvRk9kiK.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
   },
   "resources/js/filament-chart-js-plugins.js": {
-    "file": "assets/filament-chart-js-plugins-CEK0k4Dy.js",
+    "file": "assets/filament-chart-js-plugins-bRuA_3Cu.js",
     "name": "filament-chart-js-plugins",
     "src": "resources/js/filament-chart-js-plugins.js",
     "isEntry": true
