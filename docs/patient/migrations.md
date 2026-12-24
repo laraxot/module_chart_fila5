@@ -108,4 +108,4 @@
 
 - [Struttura del Progetto](../project-structure.md)
 - [Convenzioni di Codice](../xot/coding-standards.md)
-- [Best Practices](../xot/best-practices.md) 
+- [Best Practices](../tecnico/filament/best-practices.md) 

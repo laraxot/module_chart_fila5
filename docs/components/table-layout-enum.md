@@ -139,7 +139,7 @@ The improved `TableLayoutEnum` follows Laraxot best practices:
 ### Framework Documentation
 - [UI Components Standards](ui-components.md)
 - [Translation Management](translations/translation-management.md)
-- [Filament Best Practices](filament/filament-best-practices.md)
+- [Filament Best Practices](../rules/filament-best-practices.md)
 
 ## Migration Guide
 

@@ -52,8 +52,8 @@ Breve descrizione del contenuto.
 
 ## Collegamenti
 - [Migrations](standards/migrations.md)
-- [Error Handling](standards/error-handling.md)
-- [Single Table Inheritance](standards/single-table-inheritance.md)
+- [Error Handling](error-handling.md)
+- [Single Table Inheritance](single-table-inheritance.md)
 - [Validation](standards/validation.md)
 - [Documentation](standards/documentation.md)
 

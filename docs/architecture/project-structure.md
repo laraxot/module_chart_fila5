@@ -78,5 +78,5 @@ bashscripts/
 
 ## Vedi Anche
 - [Convenzioni di Naming](../rules/naming-conventions.md)
-- [Best Practices](standards/best-practices.md)
+- [Best Practices](../tecnico/filament/best-practices.md)
 - [Guida Sviluppo](development-guide.md) 

@@ -15,6 +15,13 @@ class DashboardV2 extends Dashboard
 
     protected static string $routePath = 'v2';
 
+    /**
+     * Fuori dal menu (#1284, story 6167). Senza label propria Filament la chiama «Dashboard»,
+     * come `Dashboard` del modulo: due voci uguali nel pannello Chart. La pagina resta
+     * raggiungibile a `/chart/admin/v2`.
+     */
+    protected static bool $shouldRegisterNavigation = false;
+
     /*
     public function mount(): void {
         $user = auth()->user();

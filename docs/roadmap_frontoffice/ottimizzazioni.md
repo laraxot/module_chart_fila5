@@ -121,4 +121,4 @@ Le ottimizzazioni prestazionali sono particolarmente critiche per l'esperienza u
 ## Collegamenti
 - [Documentazione tecnica performance](../standards/performance-standards.md)
 - [Strategie di caching](../standards/caching-strategies.md)
-- [Mobile optimization](../standards/mobile-optimization.md)
+- [Mobile optimization](mobile-optimization.md)

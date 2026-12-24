@@ -8,7 +8,7 @@
 
 ### Modulo Lang (Gestione Centralizzata)
 
-- [Regole per le Traduzioni in Filament](../../laravel/Modules/Lang/docs/filament-translations.md) - **IMPORTANTE**: Regola fondamentale sul divieto di usare `->label()`
+- [Regole per le Traduzioni in Filament](../rules/filament-translations.md) - **IMPORTANTE**: Regola fondamentale sul divieto di usare `->label()`
 - [Introduzione alle Traduzioni](../../laravel/Modules/Lang/docs/introduction.md) - Concetti base e architettura
 - [Struttura delle Traduzioni](../../laravel/Modules/Lang/docs/structure.md) - Organizzazione dei file di traduzione
 - [Gestione dei File di Lingua](../../laravel/Modules/Lang/docs/module_lang.md) - Come gestire i file di lingua nei moduli

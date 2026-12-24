@@ -4,7 +4,7 @@ type: story
 status: ready-for-dev
 priority: P2
 created: 2026-10-20
-updated: 2026-10-20
+updated: 2026-12-23
 module: Chart
 epic: ../../../Xot/docs/bmad/epic-code-quality-ratchet.md
 depends_on: ["verdetto Pest P0 dell'utente (solo per la fase 3)", "guardia DB dentro (solo per la fase 3)", "run completo PHPStan finito (solo per analyse Modules intero)"]
@@ -82,6 +82,7 @@ Fase 3, test (dopo guardia e verdetto Pest). `tests/Architecture/FilamentBasesTe
 ## Decisioni aperte
 
 1. Widget `Samples` e pagine `Dashboard`/`DashboardV2`: cancellare o tenere come esempi. Raccomandazione: cancellare Sample02 e Sample03 (mai referenziati) subito; per le altre, tenerle solo se la dashboard del modulo serve a qualcuno, altrimenti cancellare anche le pagine. Nessun dato finto in un pannello di lavoro.
+   Nota 2026-12-23 (#1284, story Quaeris 6167): in attesa della decisione, `DashboardV2` ha `$shouldRegisterNavigation = false` (resta su `/chart/admin/v2`): senza label propria compariva come seconda voce «Dashboard». Guardia: `tests/Feature/Filament/ChartPanelOneDashboardTest.php`.
 2. Nome delle chiavi lang dei widget (se restano): `chart::widgets.samples.*` (proposto) o riuso di chiavi esistenti.
 
 ## Come ripartire

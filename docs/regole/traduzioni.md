@@ -255,7 +255,7 @@ TextInput::make('name')
 - [Gestione Lingue](../architecture/languages.md)
 
 ### Collegamenti ai Moduli
-- [LangServiceProvider](../../laravel/Modules/Lang/docs/service-provider.md)
+- [LangServiceProvider](../error_analysis/service-provider.md)
 - [Traduzioni Notify](../../laravel/Modules/Notify/docs/translations.md)
 - [Regole Xot](../../laravel/Modules/Xot/docs/translation_rules.md)
 - [Regole User](../../laravel/Modules/User/docs/translation_keys_rules.md)
